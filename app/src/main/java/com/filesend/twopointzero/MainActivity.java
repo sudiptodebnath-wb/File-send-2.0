@@ -617,26 +617,26 @@ public class MainActivity extends Activity {
                 zip.closeEntry();
             }
         }
+    }
 
-        private void runFileTask(String label, String successMessage, FileTask task) {
-            working = true;
-            workingLabel = label;
-            showScreen();
-            new Thread(() -> {
-                String error = null;
-                try {
-                    task.run();
-                } catch (IOException | SecurityException e) {
-                    error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
-                }
-                String result = error;
-                runOnUiThread(() -> {
-                    working = false;
-                    workingLabel = "";
-                    showScreen();
-                    notifyUser(result == null ? successMessage : "File operation failed: " + result);
-                });
-            }, "file-send-archive").start();
-        }
+    private void runFileTask(String label, String successMessage, FileTask task) {
+        working = true;
+        workingLabel = label;
+        showScreen();
+        new Thread(() -> {
+            String error = null;
+            try {
+                task.run();
+            } catch (IOException | SecurityException e) {
+                error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+            }
+            String result = error;
+            runOnUiThread(() -> {
+                working = false;
+                workingLabel = "";
+                showScreen();
+                notifyUser(result == null ? successMessage : "File operation failed: " + result);
+            });
+        }, "file-send-archive").start();
     }
 }
